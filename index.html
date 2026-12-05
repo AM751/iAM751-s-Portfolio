@@ -64,7 +64,7 @@
             animation: insidePulse 2s ease-in-out infinite alternate;
         }
 
-       .my-cool-logo:hover {
+        .my-cool-logo:hover {
             filter: 
                 drop-shadow(0px 0px 10px rgba(255, 69, 0, 0.4))
                 drop-shadow(0px 0px 15px rgba(255, 215, 0, 0.2));
@@ -140,24 +140,263 @@
         }
 
         /* --- Hero Section --- */
+        #hero {
+            padding-top: 130px;
+        }
+
         #hero h1 {
             color: var(--primary-neon);
             font-size: 3.5rem;
-            margin-bottom: 10px;
+            margin-bottom: 14px;
             animation: glitch 3s infinite;
         }
 
-        .role-text::after {
-            content: "UI/UX DESIGNER"; 
-            display: inline-block; 
-            animation: smokeSwap 8s infinite ease-in-out; 
+        /* ✨ Static Designation with Neon Shimmer + Breathing Energy Line */
+        #hero p.role-text {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            font-size: 1.55rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            margin-bottom: 34px;
+            padding-bottom: 14px;
+            position: relative;
         }
 
-        #hero p {
-            font-size: 1.5rem;
-            color: var(--text-muted);
+        .role-shine {
+            background: linear-gradient(
+                110deg,
+                #ffffff 0%,
+                #ffffff 36%,
+                #FFB300 47%,
+                #FF4500 53%,
+                #ffffff 64%,
+                #ffffff 100%
+            );
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 8px rgba(255, 69, 0, 0.35));
+            animation: neonShimmer 4.5s linear infinite;
+        }
+
+        .role-divider {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            color: var(--primary-neon);
+            animation: dividerPulse 2.4s ease-in-out infinite alternate;
+        }
+
+        #hero p.role-text::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 2px;
+            width: 60%;
+            background: linear-gradient(90deg, transparent, var(--primary-neon), var(--accent-pink), var(--primary-neon), transparent);
+            box-shadow: 0 0 12px var(--primary-neon);
+            animation: lineBreathe 3.2s ease-in-out infinite alternate;
+        }
+
+        /* --- 🕹️ HERO REFLEX MINI-GAME 🕹️ --- */
+        .arcade-game {
+            width: 100%;
+            max-width: 500px;
+            padding: 24px 28px;
+            background: rgba(16, 16, 18, 0.92);
+            border: 2px solid var(--primary-neon);
+            border-radius: 12px;
+            box-shadow: 
+                0 0 18px rgba(255, 69, 0, 0.25),
+                inset 0 0 18px rgba(255, 179, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            user-select: none;
+        }
+
+        /* Crisp Neon Green Frame Pulse on Correct Hit */
+        .arcade-game.game-hit {
+            border-color: #39FF14;
+            box-shadow: 
+                0 0 22px rgba(57, 255, 20, 0.65),
+                0 0 42px rgba(0, 255, 163, 0.3),
+                inset 0 0 18px rgba(57, 255, 20, 0.14);
+        }
+
+        /* Crisp Neon Crimson Frame Shake on Wrong / Miss */
+        .arcade-game.game-lost {
+            border-color: #FF073A;
+            box-shadow: 
+                0 0 26px rgba(255, 7, 58, 0.8),
+                0 0 50px rgba(255, 30, 86, 0.4),
+                inset 0 0 22px rgba(255, 7, 58, 0.22);
+            animation: failShake 0.4s ease;
+        }
+
+        .arcade-hud {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
             letter-spacing: 2px;
-            margin-bottom: 30px;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(255, 179, 0, 0.2);
+            padding-bottom: 10px;
+        }
+
+        .arcade-hud span strong {
+            color: var(--accent-pink);
+            font-size: 0.9rem;
+        }
+
+        .symbols-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            width: 100%;
+            padding: 8px 0;
+        }
+
+        .symbol-btn {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: #101012;
+            border: 2px solid #2e2e34;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            padding: 12px;
+            position: relative;
+            transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .symbol-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0.42;
+            filter: brightness(0.85);
+            transition: opacity 0.14s ease, filter 0.14s ease, transform 0.14s ease;
+            pointer-events: none;
+        }
+
+        .symbol-btn:hover {
+            border-color: rgba(0, 229, 255, 0.5);
+        }
+
+        /* ⚡ ACTIVE / LIT: Electric Cyan + Neon Blue Glow (Dark center keeps orange/gold icon razor-sharp) */
+        .symbol-btn.is-lit {
+            border-color: #00E5FF;
+            background: radial-gradient(circle, #0d1117 48%, rgba(0, 229, 255, 0.24) 100%);
+            box-shadow: 
+                0 0 12px #00E5FF,
+                0 0 26px rgba(0, 140, 255, 0.75),
+                inset 0 0 14px rgba(0, 229, 255, 0.35);
+            transform: scale(1.08);
+        }
+
+        .symbol-btn.is-lit img {
+            opacity: 1;
+            filter: brightness(1.18) contrast(1.08);
+            transform: scale(1.05);
+        }
+
+        /* ✅ RIGHT PRESS: Neon Acid Green + Emerald Glow */
+        .symbol-btn.is-hit {
+            border-color: #39FF14;
+            background: radial-gradient(circle, #0b160d 45%, rgba(57, 255, 20, 0.32) 100%);
+            box-shadow: 
+                0 0 14px #39FF14,
+                0 0 32px rgba(0, 255, 163, 0.8),
+                inset 0 0 16px rgba(57, 255, 20, 0.45);
+            transform: scale(0.96);
+        }
+
+        .symbol-btn.is-hit img {
+            opacity: 1;
+            filter: brightness(1.22) contrast(1.08);
+        }
+
+        /* ❌ WRONG PRESS / MISSED: Neon Crimson + Hot Magenta-Red Glow */
+        .symbol-btn.is-wrong {
+            border-color: #FF073A;
+            background: radial-gradient(circle, #19090d 45%, rgba(255, 7, 58, 0.35) 100%);
+            box-shadow: 
+                0 0 14px #FF073A,
+                0 0 32px rgba(255, 30, 86, 0.85),
+                inset 0 0 16px rgba(255, 7, 58, 0.5);
+            transform: scale(0.96);
+        }
+
+        .symbol-btn.is-wrong img {
+            opacity: 1;
+            filter: brightness(1.12);
+        }
+
+        .arcade-status {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #00E5FF;
+            text-shadow: 0 0 8px rgba(0, 229, 255, 0.45);
+            min-height: 20px;
+            transition: color 0.2s ease, text-shadow 0.2s ease;
+        }
+
+        .arcade-status.hit-msg {
+            color: #39FF14;
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.75);
+        }
+
+        .arcade-status.lose-msg {
+            color: #FF073A;
+            text-shadow: 0 0 12px rgba(255, 7, 58, 0.85);
+            font-weight: 700;
+        }
+
+        .arcade-retry-btn {
+            display: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--primary-neon);
+            background: transparent;
+            border: 1.5px solid var(--primary-neon);
+            border-radius: 4px;
+            padding: 8px 20px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .arcade-retry-btn.visible {
+            display: inline-block;
+        }
+
+        .arcade-retry-btn:hover {
+            background: var(--primary-neon);
+            color: var(--bg-color);
+            box-shadow: 0 0 18px var(--primary-neon);
+            animation: btnShake 6s ease-in-out infinite;
         }
 
         /* --- Funky Custom Button --- */
@@ -391,25 +630,35 @@
         @keyframes cardShake { 0% { transform: translateY(-8px) scale(1.02) rotate(0deg); } 25% { transform: translateY(-8px) scale(1.02) rotate(-2deg); } 75% { transform: translateY(-8px) scale(1.02) rotate(2deg); } 100% { transform: translateY(-8px) scale(1.02) rotate(0deg); } }
         @keyframes lightCardShake { 0% { transform: translateY(-10px) scale(1.03) rotate(0deg); } 25% { transform: translateY(-10px) scale(1.03) rotate(-2deg); } 75% { transform: translateY(-10px) scale(1.03) rotate(2deg); } 100% { transform: translateY(-10px) scale(1.03) rotate(0deg); } }
         @keyframes btnShake { 0% { transform: scale(1.05) rotate(0deg); } 25% { transform: scale(1.05) rotate(-3deg); } 75% { transform: scale(1.05) rotate(3deg); } 100% { transform: scale(1.05) rotate(0deg); } }
-        
-        @keyframes smokeSwap {
-            0%, 30% { content: "UI/UX DESIGNER"; color: currentColor; filter: blur(0px); letter-spacing: 2px; transform: translateY(0px); text-shadow: none; }
-            40% { content: "UI/UX DESIGNER"; color: transparent; filter: blur(10px); letter-spacing: 10px; transform: translateY(-15px); text-shadow: 0 -10px 20px var(--primary-neon), 0 -15px 40px var(--primary-neon); }
-            42% { content: "GAME DESIGNER"; color: transparent; filter: blur(10px); letter-spacing: -4px; transform: translateY(15px); text-shadow: 0 10px 20px var(--accent-pink), 0 15px 40px var(--accent-pink); }
-            50%, 80% { content: "GAME DESIGNER"; color: currentColor; filter: blur(0px); letter-spacing: 2px; transform: translateY(0px); text-shadow: none; }
-            90% { content: "GAME DESIGNER"; color: transparent; filter: blur(10px); letter-spacing: 10px; transform: translateY(-15px); text-shadow: 0 -10px 20px var(--accent-pink), 0 -15px 40px var(--accent-pink); }
-            92% { content: "UI/UX DESIGNER"; color: transparent; filter: blur(10px); letter-spacing: -4px; transform: translateY(15px); text-shadow: 0 10px 20px var(--primary-neon), 0 15px 40px var(--primary-neon); }
-            100% { content: "UI/UX DESIGNER"; color: currentColor; filter: blur(0px); letter-spacing: 2px; transform: translateY(0px); text-shadow: none; }
+        @keyframes failShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
         }
 
-        @keyframes lightSmokeSwap {
-            0%, 30% { content: "UI/UX DESIGNER"; color: #111111; filter: blur(0px); letter-spacing: 2px; transform: translateY(0px); text-shadow: none; }
-            40% { content: "UI/UX DESIGNER"; color: transparent; filter: blur(8px); letter-spacing: 10px; transform: translateY(-15px); text-shadow: 0 -10px 20px rgba(17, 17, 17, 0.8), 0 -15px 35px rgba(17, 17, 17, 0.5); }
-            42% { content: "GAME DESIGNER"; color: transparent; filter: blur(8px); letter-spacing: -4px; transform: translateY(15px); text-shadow: 0 10px 20px rgba(17, 17, 17, 0.8), 0 15px 35px rgba(17, 17, 17, 0.5); }
-            50%, 80% { content: "GAME DESIGNER"; color: #111111; filter: blur(0px); letter-spacing: 2px; transform: translateY(0px); text-shadow: none; }
-            90% { content: "GAME DESIGNER"; color: transparent; filter: blur(8px); letter-spacing: 10px; transform: translateY(-15px); text-shadow: 0 -10px 20px rgba(17, 17, 17, 0.8), 0 -15px 35px rgba(17, 17, 17, 0.5); }
-            92% { content: "UI/UX DESIGNER"; color: transparent; filter: blur(8px); letter-spacing: -4px; transform: translateY(15px); text-shadow: 0 10px 20px rgba(17, 17, 17, 0.8), 0 15px 35px rgba(17, 17, 17, 0.5); }
-            100% { content: "UI/UX DESIGNER"; color: #111111; filter: blur(0px); letter-spacing: 2px; transform: translateY(0px); text-shadow: none; }
+        @keyframes neonShimmer {
+            0% { background-position: 200% center; }
+            100% { background-position: -50% center; }
+        }
+
+        @keyframes dividerPulse {
+            0% {
+                color: var(--primary-neon);
+                text-shadow: 0 0 8px rgba(255, 69, 0, 0.6);
+                transform: scale(1);
+            }
+            100% {
+                color: var(--accent-pink);
+                text-shadow: 0 0 14px var(--accent-pink), 0 0 24px var(--primary-neon);
+                transform: scale(1.12);
+            }
+        }
+
+        @keyframes lineBreathe {
+            0% { width: 42%; opacity: 0.6; box-shadow: 0 0 8px var(--primary-neon); }
+            100% { width: 85%; opacity: 1; box-shadow: 0 0 16px var(--accent-pink), 0 0 24px var(--primary-neon); }
         }
         
         @keyframes glitch { 0%, 100% { text-shadow: 0 0 20px rgba(0, 255, 204, 0.3); } 50% { text-shadow: -3px 0 var(--accent-pink), 3px 0 var(--primary-neon); } }
@@ -427,6 +676,12 @@
             nav { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; margin-top: 15px !important; }
             nav a { font-size: 1rem !important; margin: 5px 10px !important; }
             nav a.nav-stacked { font-size: 0.9rem !important; } 
+            #hero { padding-top: 190px !important; }
+            #hero h1 { font-size: 2rem !important; }
+            #hero p.role-text { font-size: 1.1rem !important; letter-spacing: 2.5px !important; gap: 8px !important; }
+            .arcade-game { max-width: 360px !important; padding: 18px 14px !important; }
+            .symbols-row { gap: 14px !important; }
+            .symbol-btn { width: 92px !important; height: 92px !important; padding: 10px !important; }
             .grid-container { display: flex !important; flex-direction: column !important; align-items: center !important; width: 100% !important; }
             .work-card { width: 90% !important; max-width: 350px !important; height: 250px !important; margin: 15px auto !important; }
             #collab a { margin-left: 0px !important; margin-right: 0px !important; width: 90% !important; max-width: 300px !important; }
@@ -446,8 +701,39 @@
         body.light-mode #hero h1, body.light-mode .section-title, body.light-mode .about-bio h3 { color: #111111 !important; }
         body.light-mode #hero h1 { animation: lightGlitch 3s infinite !important; }
         body.light-mode .section-title, body.light-mode .about-bio h3 { animation: lightHeadingPulse 3s infinite alternate !important; }
-        body.light-mode .role-text::after { animation: lightSmokeSwap 8s infinite ease-in-out !important; }
-        body.light-mode #hero p, body.light-mode .about-bio p { color: #333333 !important; }
+        body.light-mode .about-bio p { color: #333333 !important; }
+
+        body.light-mode .role-shine {
+            background: linear-gradient(
+                110deg,
+                #111111 0%,
+                #111111 36%,
+                #FF4500 47%,
+                #FFB300 53%,
+                #111111 64%,
+                #111111 100%
+            );
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 6px rgba(255, 69, 0, 0.25));
+        }
+
+        /* 🕹️ High-Contrast Dark Arcade Box in Light Mode (Matches Project Cards) */
+        body.light-mode .arcade-game {
+            background: #161616 !important;
+            border: 3px solid #111111 !important;
+            box-shadow: 6px 6px 0px rgba(17, 17, 17, 0.18) !important;
+        }
+        body.light-mode .arcade-game.game-hit {
+            border-color: #39FF14 !important;
+            box-shadow: 0 0 22px rgba(57, 255, 20, 0.75), 6px 6px 0px rgba(17, 17, 17, 0.2) !important;
+        }
+        body.light-mode .arcade-game.game-lost {
+            border-color: #FF073A !important;
+            box-shadow: 0 0 24px rgba(255, 7, 58, 0.8), 6px 6px 0px rgba(17, 17, 17, 0.2) !important;
+        }
 
         /* Project Cards */
         body.light-mode .work-card { border: 3px solid #111111 !important; box-shadow: 6px 6px 0px rgba(17, 17, 17, 0.15) !important; }
@@ -498,7 +784,35 @@
 
     <section id="hero">
         <h1>AHAMED MAAHIN SIDDIQ RAHUMAN</h1>
-        <p class="role-text"></p> 
+        <p class="role-text">
+            <span class="role-shine">GAME DESIGNER</span>
+            <span class="role-divider">/</span>
+            <span class="role-shine">UI/UX DESIGNER</span>
+        </p>
+
+        <!-- 🕹️ 3-Symbol Reflex Mini-Game 🕹️ -->
+        <div class="arcade-game" id="arcadeGame" aria-label="Reflex Mini-Game">
+            <div class="arcade-hud">
+                <span>SCORE: <strong id="gameScore">0</strong></span>
+                <span>REFLEX TEST</span>
+                <span>BEST: <strong id="gameBest">0</strong></span>
+            </div>
+
+            <div class="symbols-row">
+                <button type="button" class="symbol-btn" data-index="0" aria-label="Symbol 1">
+                    <img src="symcon2.png" alt="Controller Symbol">
+                </button>
+                <button type="button" class="symbol-btn" data-index="1" aria-label="Symbol 2">
+                    <img src="symtv1.png" alt="Monitor Symbol">
+                </button>
+                <button type="button" class="symbol-btn" data-index="2" aria-label="Symbol 3">
+                    <img src="symhorn3.png" alt="Horns Symbol">
+                </button>
+            </div>
+
+            <div class="arcade-status" id="gameStatus">TAP THE GLOWING SYMBOL TO PLAY</div>
+            <button type="button" class="arcade-retry-btn" id="retryBtn">↻ PLAY AGAIN</button>
+        </div>
     </section>
 
     <!-- 🚀 Professional Projects Section -->
@@ -598,43 +912,30 @@
         <h2 class="section-title">CERTIFICATIONS</h2>
         <div class="grid-container">
             
-            <!-- Certificate 1 -- CertificateOfCompletionCertPrepUnityCertified Associate Game Developer UI and 2D Games -->
-           
-            <div class="work-card" style="background-image: url('cert/image/uideveloper.jpg'); background-size: cover;">
+            <!-- Certificate 1 -->
+            <div class="work-card" style="background-image: url('cert1.jpg'); background-size: cover;">
                 <h3 class="long-title">CERT PREP: UNITY CERTIFIED ASSOCIATE GAME DEVELOPER UI AND 2D</h3>
                 <p>LINKEDIN LEARNING</p>
                 <div class="store-links">
-                    <!-- href points to the .pdf file, target="_blank" opens a new tab! -->
-                    <a href="cert/pdf/CertificateOfCompletionCertPrepUnityCertified Associate Game Developer UI and 2D Games.pdf" target="_blank" class="store-btn">📄 VIEW PDF</a>
+                    <a href="cert1.pdf" target="_blank" class="store-btn">📄 VIEW PDF</a>
                 </div>
             </div>
 
             <!-- Certificate 2 -->
-           
-            <div class="work-card" style="background-image: url('cert/image/Gamifying Training to Improve Learning Outcomes Certificate.jpg'); background-size: cover;">
-                <h3 class="long-title">Gamifying Training</h3>
+            <div class="work-card" style="background-image: url('cert2.jpg'); background-size: cover;">
+                <h3 class="long-title">GAME DESIGN FOUNDATIONS: 1 IDEAS, CORE LOOPS, AND GOALS</h3>
                 <p>LINKEDIN LEARNING</p>
                 <div class="store-links">
-                    <!-- href points to the .pdf file, target="_blank" opens a new tab! -->
-                    <a href="cert/pdf/CertificateOfCompletion_Gamifying Training to Improve Learning Outcomes.pdf" target="_blank" class="store-btn">📄 VIEW PDF</a>
+                    <a href="cert2.pdf" target="_blank" class="store-btn">📄 VIEW PDF</a>
                 </div>
             </div>
 
             <!-- Certificate 3 -->
-            <div class="work-card" style="background-image: url('cert/image/LogoDesign.jpg'); background-size: cover;">
-                <h3 class="long-title">Logo Design</h3>
+            <div class="work-card" style="background-image: url('cert3.jpg'); background-size: cover;">
+                <h3 class="long-title">UNITY 3D ESSENTIAL TRAINING</h3>
                 <p>LINKEDIN LEARNING</p>
                 <div class="store-links">
-                    <a href="cert/pdf/LogoDesign.pdf" target="_blank" class="store-btn">📄 VIEW PDF</a>
-                </div>
-            </div>
-
-            <!-- Certificate 4 -->
-            <div class="work-card" style="background-image: url('cert/image/Procreate.jpg'); background-size: cover;">
-                <h3 class="long-title">Procreate</h3>
-                <p>LINKEDIN LEARNING</p>
-                <div class="store-links">
-                    <a href="cert/pdf/CertificateOfCompletion_Learning Procreate.pdf" target="_blank" class="store-btn">📄 VIEW PDF</a>
+                    <a href="cert3.pdf" target="_blank" class="store-btn">📄 VIEW PDF</a>
                 </div>
             </div>
 
@@ -648,7 +949,7 @@
             <div class="about-bio">
                 <h3>Hello, I'm AHAMED MAAHIN SIDDIQ RAHUMAN 👋</h3>
                 <p>
-                    A multi-disciplinary UI/UX and Game Designer passionate about crafting immersive, user-centered digital environments. I blend tactile interface design, soundscapes, and core gameplay mechanics to build highly engaging player experiences.
+                    I am a multi-disciplinary UI/UX and Game Designer passionate about crafting immersive, user-centered digital environments. I blend tactile interface design, soundscapes, and core gameplay mechanics to build highly engaging player experiences.
                 </p>
                 <p>
                     Whether I am wireframing game interfaces, mapping user journeys, or prototyping interactive levels, my goal is always the same: make it intuitive, beautiful, functional, and deeply engaging.
@@ -697,22 +998,193 @@
         </div>
     </section>
 
-    <!-- 🧠 THE WEBSITE BRAIN for DARK/LIGHT mode switch(JavaScript) 🧠 -->
+    <!-- 🧠 THE WEBSITE BRAIN (Theme Switch + Reflex Mini-Game) 🧠 -->
     <script>
+        // --- Dark/Light Mode Toggler ---
         const btn = document.getElementById('themeBtn');
         const themeIcon = document.getElementById('themeIcon');
         
         btn.addEventListener('click', function() {
-            // Turn Light Mode CSS on and off
             document.body.classList.toggle('light-mode');
             
-            // Swap the custom Figma SVGs!
-            if(document.body.classList.contains('light-mode')) {
+            if (document.body.classList.contains('light-mode')) {
                 themeIcon.src = 'theme-off.svg'; 
             } else {
                 themeIcon.src = 'theme-on.svg'; 
             }
         });
+
+        // --- 🕹️ 3-Symbol Reflex Mini-Game Logic ---
+        const arcadeBox = document.getElementById('arcadeGame');
+        const symbolBtns = Array.from(document.querySelectorAll('.symbol-btn'));
+        const scoreEl = document.getElementById('gameScore');
+        const bestEl = document.getElementById('gameBest');
+        const statusEl = document.getElementById('gameStatus');
+        const retryBtn = document.getElementById('retryBtn');
+
+        let gameState = 'idle'; // 'idle' | 'playing' | 'lost'
+        let activeIndex = -1;
+        let lastIndex = -1;
+        let score = 0;
+        let bestScore = 0;
+
+        let attractTimer = null;
+        let roundTimer = null;
+        let beatTimer = null;
+
+        // Safely load saved high score
+        try {
+            bestScore = parseInt(localStorage.getItem('iam751s_reflex_best') || '0', 10);
+            bestEl.textContent = bestScore;
+        } catch (e) {}
+
+        function clearAllTimers() {
+            clearInterval(attractTimer);
+            clearTimeout(roundTimer);
+            clearTimeout(beatTimer);
+            attractTimer = null;
+            roundTimer = null;
+            beatTimer = null;
+        }
+
+        function clearHighlights() {
+            symbolBtns.forEach(b => b.classList.remove('is-lit', 'is-hit', 'is-wrong'));
+            activeIndex = -1;
+        }
+
+        function pickNextSymbol() {
+            let next;
+            do {
+                next = Math.floor(Math.random() * symbolBtns.length);
+            } while (next === lastIndex);
+            lastIndex = next;
+            return next;
+        }
+
+        function highlightSymbol(idx) {
+            clearHighlights();
+            activeIndex = idx;
+            symbolBtns[idx].classList.add('is-lit');
+        }
+
+        // Attract Mode: gentle cycle until the player taps the glowing symbol
+        function startAttractMode() {
+            clearAllTimers();
+            gameState = 'idle';
+            score = 0;
+            scoreEl.textContent = score;
+            arcadeBox.classList.remove('game-lost', 'game-hit');
+            statusEl.classList.remove('lose-msg', 'hit-msg');
+            statusEl.textContent = 'TAP THE GLOWING SYMBOL TO PLAY';
+            retryBtn.classList.remove('visible');
+
+            let cycle = 0;
+            highlightSymbol(cycle);
+            attractTimer = setInterval(() => {
+                cycle = (cycle + 1) % symbolBtns.length;
+                highlightSymbol(cycle);
+            }, 900);
+        }
+
+        // Active Round: speed scales up as your streak grows
+        function nextRound() {
+            clearAllTimers();
+
+            const speedMs = Math.max(480, 1300 - (score * 55));
+            const nextIdx = pickNextSymbol();
+
+            beatTimer = setTimeout(() => {
+                if (gameState !== 'playing') return;
+                highlightSymbol(nextIdx);
+
+                roundTimer = setTimeout(() => {
+                    if (gameState === 'playing') {
+                        triggerLose('TOO SLOW! YOU LOSE', activeIndex);
+                    }
+                }, speedMs);
+            }, 240);
+        }
+
+        function triggerLose(reason, wrongIdx = -1) {
+            clearAllTimers();
+            gameState = 'lost';
+            clearHighlights();
+
+            if (wrongIdx !== -1 && symbolBtns[wrongIdx]) {
+                symbolBtns[wrongIdx].classList.add('is-wrong');
+            }
+
+            arcadeBox.classList.remove('game-hit', 'game-lost');
+            void arcadeBox.offsetWidth; // Reflow to replay shake animation
+            arcadeBox.classList.add('game-lost');
+
+            statusEl.classList.remove('hit-msg');
+            statusEl.classList.add('lose-msg');
+            statusEl.textContent = `${reason} — SCORE: ${score}`;
+            retryBtn.classList.add('visible');
+        }
+
+        function registerHit(clickedIdx) {
+            clearAllTimers();
+            score++;
+            scoreEl.textContent = score;
+
+            if (score > bestScore) {
+                bestScore = score;
+                bestEl.textContent = bestScore;
+                try {
+                    localStorage.setItem('iam751s_reflex_best', String(bestScore));
+                } catch (e) {}
+            }
+
+            clearHighlights();
+            symbolBtns[clickedIdx].classList.add('is-hit');
+            arcadeBox.classList.add('game-hit');
+            statusEl.classList.remove('lose-msg');
+            statusEl.classList.add('hit-msg');
+            statusEl.textContent = score >= 10 ? 'UNSTOPPABLE! KEEP GOING!' : 'NICE HIT! STAY SHARP!';
+
+            setTimeout(() => {
+                symbolBtns[clickedIdx].classList.remove('is-hit');
+                arcadeBox.classList.remove('game-hit');
+            }, 220);
+
+            nextRound();
+        }
+
+        // Handle clicks/taps on the 3 symbols
+        symbolBtns.forEach(button => {
+            button.addEventListener('click', () => {
+                const idx = parseInt(button.dataset.index, 10);
+
+                if (gameState === 'lost') return;
+
+                if (gameState === 'idle') {
+                    if (idx === activeIndex) {
+                        gameState = 'playing';
+                        lastIndex = idx;
+                        registerHit(idx);
+                    } else {
+                        statusEl.textContent = 'TAP THE GLOWING ONE!';
+                    }
+                    return;
+                }
+
+                // Active gameplay: ignore taps during the short dark transition gap
+                if (activeIndex === -1) return;
+
+                if (idx === activeIndex) {
+                    registerHit(idx);
+                } else {
+                    triggerLose('WRONG SYMBOL! YOU LOSE', idx);
+                }
+            });
+        });
+
+        retryBtn.addEventListener('click', startAttractMode);
+
+        // Kick off Attract Mode on page load
+        startAttractMode();
     </script>
 </body>
 </html>
